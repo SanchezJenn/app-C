@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ s.first_name }} {{ s.last_name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h3 class="mb-0">{{ s.first_name }} {{ s.last_name }}</h3>
+          <a href="{{ url_for('dashboard') }}" class="btn btn-sm btn-outline-secondary">Volver</a>
+        </div>
+        <dl class="row">
+          <dt class="col-sm-3">Cédula</dt><dd class="col-sm-9">{{ s.cedula }}</dd>
+          <dt class="col-sm-3">Correo</dt><dd class="col-sm-9">{{ s.email }}</dd>
+          <dt class="col-sm-3">Carrera</dt><dd class="col-sm-9">{{ s.career }}</dd>
+          <dt class="col-sm-3">Semestre</dt><dd class="col-sm-9">{{ s.semester }}</dd>
+          <dt class="col-sm-3">Archivo</dt>
+          <dd class="col-sm-9">
+            {% if s.file_name %}
+              {{ s.file_original }}
+              <div class="mt-2">
+                <a href="{{ url_for('student_file', student_id=s.id) }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> Ver</a>
+                <a href="{{ url_for('student_file', student_id=s.id, download=1) }}" class="btn btn-sm btn-outline-success"><i class="bi bi-download"></i> Descargar</a>
+              </div>
+              {% if is_image %}
+                <img src="{{ url_for('student_file', student_id=s.id) }}" class="img-thumbnail mt-3" style="max-height:300px" alt="Foto">
+              {% endif %}
+            {% else %}<span class="text-muted">Sin archivo</span>{% endif %}
+          </dd>
+        </dl>
+        <div class="d-flex gap-2">
+          <a href="{{ url_for('student_edit', student_id=s.id) }}" class="btn btn-secondary"><i class="bi bi-pencil"></i> Editar</a>
+          <form method="post" action="{{ url_for('student_delete', student_id=s.id) }}" onsubmit="return confirm('¿Eliminar este estudiante?');">
+            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+            <button class="btn btn-danger"><i class="bi bi-trash"></i> Eliminar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

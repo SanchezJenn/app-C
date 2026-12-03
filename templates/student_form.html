@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if editing else 'Nuevo' }} estudiante{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="mb-4">{{ 'Editar' if editing else 'Nuevo' }} estudiante</h3>
+        <form method="post" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nombre</label>
+              <input name="first_name" class="form-control" value="{{ student.first_name or '' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Apellido</label>
+              <input name="last_name" class="form-control" value="{{ student.last_name or '' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Cédula</label>
+              <input name="cedula" class="form-control" value="{{ student.cedula or '' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Correo</label>
+              <input type="email" name="email" class="form-control" value="{{ student.email or '' }}" required>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Carrera</label>
+              <input name="career" class="form-control" value="{{ student.career or '' }}" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Semestre</label>
+              <input type="number" name="semester" min="1" max="20" class="form-control" value="{{ student.semester or '' }}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Archivo (foto o PDF, máx. 5 MB)</label>
+              <input type="file" name="file" class="form-control" accept=".png,.jpg,.jpeg,.gif,.pdf">
+              {% if editing and student.file_original %}
+                <div class="form-text">Actual: {{ student.file_original }}. Si subes uno nuevo, lo reemplaza.</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <button class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+            <a href="{{ url_for('student_detail', student_id=student.id) if editing else url_for('dashboard') }}" class="btn btn-outline-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
